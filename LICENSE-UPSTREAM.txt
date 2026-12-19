@@ -6,7 +6,7 @@ apate-reveal —— GPL-3.0 开源插件
 上游许可证：GNU General Public License v3.0 (GPL-3.0)
 许可证全文：https://www.gnu.org/licenses/gpl-3.0.txt
 
-本目录下的适配器（adapter.py、plugin_host.py 及打包产物 apate.exe）是基于
+本目录下的适配器（adapter.py、plugin_host.py 及打包产物 apate_reveal.exe）是基于
 上游公开的 Program.Reveal 算法所作的修改版本，整体按 GPL-3.0 发布。
 完整许可证文本见同目录 LICENSE；对应源码随插件一同提供。
 

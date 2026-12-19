@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-only
-"""一键重新打包 apate.exe：python build.py（需先 pip install pyinstaller）。"""
+"""一键重新打包 apate_reveal.exe：python build.py（需先 pip install pyinstaller）。"""
 from __future__ import annotations
 
 import shutil
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-NAME = "apate"
+NAME = "apate_reveal"
 
 
 def main() -> int:

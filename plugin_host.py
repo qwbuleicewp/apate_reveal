@@ -107,6 +107,57 @@ def password_file_passwords() -> list:
     return out
 
 
+def recycle_file(path: Path) -> tuple[bool, str]:
+    """把文件/文件夹移入 Windows 回收站（SHFileOperationW，可撤销）。
+
+    成功返回 (True, "")；失败返回 (False, 错误描述)，此时原文件保持不动。
+    """
+    if os.name != "nt":
+        return False, "仅支持 Windows 回收站"
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class SHFILEOPSTRUCTW(ctypes.Structure):
+            _fields_ = [
+                ("hwnd", wintypes.HWND),
+                ("wFunc", wintypes.UINT),
+                ("pFrom", wintypes.LPCWSTR),
+                ("pTo", wintypes.LPCWSTR),
+                ("fFlags", ctypes.c_ushort),
+                ("fAnyOperationsAborted", wintypes.BOOL),
+                ("hNameMappings", ctypes.c_void_p),
+                ("lpszProgressTitle", wintypes.LPCWSTR),
+            ]
+
+        FO_DELETE = 3
+        FOF_ALLOWUNDO = 0x0040
+        FOF_NOCONFIRMATION = 0x0010
+        FOF_SILENT = 0x0004
+        FOF_NOERRORUI = 0x0400
+
+        target = Path(path)
+        if not target.exists():
+            return False, "文件不存在"
+        abs_path = str(target.resolve())
+        op = SHFILEOPSTRUCTW()
+        op.hwnd = None
+        op.wFunc = FO_DELETE
+        op.pFrom = abs_path + "\0"  # ctypes 自动补末尾 NUL，合计双 NUL 结尾
+        op.pTo = None
+        op.fFlags = FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI
+        rc = ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op))
+        if rc != 0:
+            return False, f"SHFileOperation 返回 {rc}"
+        if op.fAnyOperationsAborted:
+            return False, "操作被中止"
+        if Path(abs_path).exists():
+            return False, "文件仍存在（回收站操作未生效）"
+        return True, ""
+    except Exception as exc:  # noqa: BLE001
+        return False, f"{type(exc).__name__}: {exc}"
+
+
 class Host(tk.Tk):
     """通用独立运行窗口。
 
@@ -128,6 +179,7 @@ class Host(tk.Tk):
         self.q: "queue.Queue[str]" = queue.Queue()
         self.done_event = threading.Event()
         self.running = False
+        ttk.Style(self).configure("Host.TCheckbutton", font=FONT)
 
         main = ttk.Frame(self, padding=14)
         main.pack(fill="both", expand=True)
@@ -151,16 +203,19 @@ class Host(tk.Tk):
         for label, kind, name, default, values in fields:
             line = ttk.Frame(main)
             line.pack(fill="x", pady=(8, 0))
-            ttk.Label(line, text=label, font=FONT, width=14).pack(side="left")
             if kind == "check":
+                # 复选项：说明文字直接写在复选框上（长文案不会被左侧 14 字宽标签截断）
                 var = tk.BooleanVar(value=bool(default))
-                ttk.Checkbutton(line, variable=var).pack(side="left")
+                ttk.Checkbutton(line, text=label, variable=var,
+                                style="Host.TCheckbutton").pack(side="left")
             elif kind == "combo":
+                ttk.Label(line, text=label, font=FONT, width=14).pack(side="left")
                 var = tk.StringVar(value=str(default))
                 ttk.Combobox(line, textvariable=var, values=values,
                              state="readonly", font=FONT).pack(
                                  side="left", fill="x", expand=True)
             else:
+                ttk.Label(line, text=label, font=FONT, width=14).pack(side="left")
                 var = tk.StringVar(value=str(default))
                 ttk.Entry(line, textvariable=var, font=FONT).pack(
                     side="left", fill="x", expand=True)

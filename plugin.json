@@ -1,7 +1,7 @@
 {
   "id": "apate-reveal",
   "name": "apate 解除伪装",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "apate-reveal contributors (upstream: rippod/apate)",
   "upstream": "https://github.com/rippod/apate",
   "license": "GPL-3.0-only",
@@ -11,7 +11,7 @@
   "capabilities": [
     "unmask"
   ],
-  "entrypoint": "apate.exe",
+  "entrypoint": "apate_reveal.exe",
   "timeout_ms": 15000,
   "max_size_mb": 2048
 }

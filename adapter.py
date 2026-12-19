@@ -207,6 +207,14 @@ def _host_worker(src, values, out_dir, log):
                     n += 1
                 shutil.move(str(out), str(dest))
                 log("已还原为压缩包：" + str(dest))
+                # [v1.1.0+] 解除成功后可选把原伪装文件移入回收站（默认开启，可撤销）
+                if values.get("recycle_source", True):
+                    import plugin_host
+                    ok, err = plugin_host.recycle_file(Path(src))
+                    if ok:
+                        log("已将原伪装文件移入回收站：" + Path(src).name)
+                    else:
+                        log("原伪装文件移入回收站失败（原文件保留）：" + err)
                 return f"完成：{dest}"
             log(f"第 {index + 1} 轮：得到中间文件，继续解除")
             current = out
@@ -224,7 +232,8 @@ def main() -> None:
         plugin_host.run_host(
             "apate 解除伪装（独立运行）", _host_worker,
             fields=(("最多解除轮数：", "combo", "rounds", "5",
-                     ("1", "3", "5", "10")),),
+                     ("1", "3", "5", "10")),
+                    ("解除伪装后将文件移入回收站", "check", "recycle_source", True, ())),
             result_suffix="_解除")
 
 
