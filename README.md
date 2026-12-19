@@ -3,9 +3,9 @@
 > apate 解除伪装插件（GPL-3.0 开源）——为「批量自动解压」提供 apate 伪装文件的一键还原，也可独立运行。
 
 - **原软件项目地址（上游）：** <https://github.com/rippod/apate>
-- **本插件项目地址：** `（上传 GitHub 后填写本插件仓库地址，例如 https://github.com/<用户名>/apate-reveal）`
+- **本插件项目地址：** <https://github.com/qwbuleicewp/apate_reveal>
 
-> 插件界面（双击 `apate.exe`）也会显示这两行地址；上传仓库后，把 `plugin_host.py` 里的 `PLUGIN_PROJECT_URL` 改成实际地址并重新执行 `python build.py` 即可。
+> 插件界面（双击 `apate.exe`）与主程序的 apate 插件页都会显示这两行地址；独立 GUI 中地址可点击打开。
 
 ## 简介
 
@@ -55,7 +55,6 @@ apate_reveal/
 ├─ build.py              # 一键重新打包 apate.exe
 ├─ LICENSE               # GNU GPL-3.0 许可证全文
 ├─ LICENSE-UPSTREAM.txt  # 上游署名与修改说明
-├─ .gitignore
 └─ README.md
 ```
 

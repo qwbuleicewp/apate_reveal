@@ -30,11 +30,9 @@ FONT_TITLE = ("Microsoft YaHei UI", 14, "bold")
 # ---- 插件界面两行项目地址提示 ----
 # 原软件项目地址（上游）：
 UPSTREAM_PROJECT_URL = "https://github.com/rippod/apate"
-# 本插件项目地址：上传 GitHub 后把下面一行改成实际仓库地址（例如
-# https://github.com/你的用户名/apate-reveal）并重新运行 python build.py；
-# 留空时界面显示灰色占位提示（不可点击）。
-PLUGIN_PROJECT_URL = ""
-PLUGIN_PROJECT_PLACEHOLDER = "（上传 GitHub 后填写本插件项目地址）"
+# 本插件项目地址（独立 GUI 第二行提示，点击可打开；留空时显示灰色占位提示）：
+PLUGIN_PROJECT_URL = "https://github.com/qwbuleicewp/apate_reveal"
+PLUGIN_PROJECT_PLACEHOLDER = "（未配置本插件项目地址）"
 
 
 def _project_link_row(parent, label: str, url: str, placeholder: str) -> ttk.Frame:
@@ -135,7 +133,7 @@ class Host(tk.Tk):
         main.pack(fill="both", expand=True)
         ttk.Label(main, text=title, font=FONT_TITLE).pack(anchor="w", pady=(0, 4))
 
-        # 两行项目地址提示：原软件（上游）+ 本插件仓库（上传后填写 PLUGIN_PROJECT_URL）
+        # 两行项目地址提示：原软件（上游）+ 本插件仓库
         links = ttk.Frame(main)
         links.pack(fill="x", pady=(0, 8))
         _project_link_row(links, "原软件项目地址：", UPSTREAM_PROJECT_URL, "").pack(anchor="w")

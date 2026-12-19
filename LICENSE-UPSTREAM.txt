@@ -2,7 +2,7 @@ apate-reveal —— GPL-3.0 开源插件
 
 上游项目：rippod/apate
 上游 URL: https://github.com/rippod/apate
-本插件项目地址：（上传 GitHub 后填写本插件仓库地址）
+本插件项目地址：https://github.com/qwbuleicewp/apate_reveal
 上游许可证：GNU General Public License v3.0 (GPL-3.0)
 许可证全文：https://www.gnu.org/licenses/gpl-3.0.txt
 
