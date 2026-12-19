@@ -1,0 +1,16 @@
+apate-reveal —— GPL-3.0 开源插件
+
+上游项目：rippod/apate
+上游 URL: https://github.com/rippod/apate
+本插件项目地址：（上传 GitHub 后填写本插件仓库地址）
+上游许可证：GNU General Public License v3.0 (GPL-3.0)
+许可证全文：https://www.gnu.org/licenses/gpl-3.0.txt
+
+本目录下的适配器（adapter.py、plugin_host.py 及打包产物 apate.exe）是基于
+上游公开的 Program.Reveal 算法所作的修改版本，整体按 GPL-3.0 发布。
+完整许可证文本见同目录 LICENSE；对应源码随插件一同提供。
+
+修改说明（2026-12-19）：用 Python 重写解除逻辑并改为 stdin/stdout 单行 JSON
+协议的插件形式（--serve），另提供独立运行的 Tk 图形外壳；未使用上游的源码
+或二进制文件。上游 README 的注意事项（不得用于非法用途、使用前备份数据等）
+同样应予遵守。
